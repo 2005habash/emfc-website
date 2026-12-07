@@ -15,6 +15,7 @@ import {
   type WorkItem,
 } from "@/lib/departments";
 import { formatDay, IMAGES, InWords, inWords, ROMAN, SOCIAL, safeUrl } from "@/lib/site";
+import { reportHref } from "@/lib/report-links";
 import type { Member } from "@/lib/team";
 import { cn } from "@/lib/utils";
 
@@ -194,7 +195,7 @@ export function ReportList({
             {r.status === "published" && r.file ? (
               <div className="flex flex-wrap gap-2.5">
                 <a
-                  href={safeUrl(r.file)}
+                  href={reportHref(r)}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-sm btn-ink"

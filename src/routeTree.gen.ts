@@ -24,6 +24,7 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as DepartmentsIndexRouteImport } from './routes/departments.index'
 import { Route as DepartmentsDepartmentRouteImport } from './routes/departments.$department'
 import { Route as EventsEventIdRouteImport } from './routes/events_.$eventId'
+import { Route as ReportsFileRouteImport } from './routes/reports.$file'
 import { Route as DepartmentsDepartmentDeskRouteImport } from './routes/departments.$department_.$desk'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +102,11 @@ const EventsEventIdRoute = EventsEventIdRouteImport.update({
   path: '/events/$eventId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReportsFileRoute = ReportsFileRouteImport.update({
+  id: '/reports/$file',
+  path: '/reports/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DepartmentsDepartmentDeskRoute =
   DepartmentsDepartmentDeskRouteImport.update({
     id: '/departments/$department_/$desk',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/departments/$department': typeof DepartmentsDepartmentRoute
   '/events/$eventId': typeof EventsEventIdRoute
+  '/reports/$file': typeof ReportsFileRoute
   '/departments/': typeof DepartmentsIndexRoute
   '/departments/$department/$desk': typeof DepartmentsDepartmentDeskRoute
 }
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/departments/$department': typeof DepartmentsDepartmentRoute
   '/events/$eventId': typeof EventsEventIdRoute
+  '/reports/$file': typeof ReportsFileRoute
   '/departments': typeof DepartmentsIndexRoute
   '/departments/$department/$desk': typeof DepartmentsDepartmentDeskRoute
 }
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/departments/$department': typeof DepartmentsDepartmentRoute
   '/events_/$eventId': typeof EventsEventIdRoute
+  '/reports/$file': typeof ReportsFileRoute
   '/departments/': typeof DepartmentsIndexRoute
   '/departments/$department_/$desk': typeof DepartmentsDepartmentDeskRoute
 }
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/team'
     | '/departments/$department'
     | '/events/$eventId'
+    | '/reports/$file'
     | '/departments/'
     | '/departments/$department/$desk'
   fileRoutesByTo: FileRoutesByTo
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/team'
     | '/departments/$department'
     | '/events/$eventId'
+    | '/reports/$file'
     | '/departments'
     | '/departments/$department/$desk'
   id:
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/team'
     | '/departments/$department'
     | '/events_/$eventId'
+    | '/reports/$file'
     | '/departments/'
     | '/departments/$department_/$desk'
   fileRoutesById: FileRoutesById
@@ -235,6 +247,7 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   DepartmentsDepartmentRoute: typeof DepartmentsDepartmentRoute
   EventsEventIdRoute: typeof EventsEventIdRoute
+  ReportsFileRoute: typeof ReportsFileRoute
   DepartmentsIndexRoute: typeof DepartmentsIndexRoute
   DepartmentsDepartmentDeskRoute: typeof DepartmentsDepartmentDeskRoute
 }
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsEventIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reports/$file': {
+      id: '/reports/$file'
+      path: '/reports/$file'
+      fullPath: '/reports/$file'
+      preLoaderRoute: typeof ReportsFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/departments/$department_/$desk': {
       id: '/departments/$department_/$desk'
       path: '/departments/$department/$desk'
@@ -371,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   DepartmentsDepartmentRoute: DepartmentsDepartmentRoute,
   EventsEventIdRoute: EventsEventIdRoute,
+  ReportsFileRoute: ReportsFileRoute,
   DepartmentsIndexRoute: DepartmentsIndexRoute,
   DepartmentsDepartmentDeskRoute: DepartmentsDepartmentDeskRoute,
 }

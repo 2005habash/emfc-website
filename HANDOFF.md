@@ -79,6 +79,7 @@ The security headers only apply to production builds: to test them locally, `npm
 | Database: every change, in the order they were run (section 8) | `supabase/migrations/` |
 | The content packages from Vasco (2 Nov, and 5 Nov merged into it with the addition as received in `addition/`) | the club Drive, `content/2026-11-02/` and `content/2026-11-05/` (private; not in this repository) |
 | Images, clips, report PDFs | `public/images/{team,events,barcelona,logo}`, `public/videos/events`, `public/reports` |
+| Report addresses: every report opens at emfc.es/reports/<id>.pdf. PDFs uploaded on the admin page live in the database's storage under long names; the site fetches them and sends them on at the short address (7 December 2026) | `src/lib/report-links.ts`, `src/routes/reports.$file.ts` |
 
 ## 5. Updating the content
 

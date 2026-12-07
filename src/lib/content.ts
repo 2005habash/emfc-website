@@ -77,7 +77,7 @@ const toReport = (r: ReportRow): Report => ({
   status: r.status,
 });
 
-const SUPABASE_URL: string | undefined =
+export const SUPABASE_URL: string | undefined =
   import.meta.env.VITE_SUPABASE_URL ||
   (typeof process !== "undefined" ? process.env.SUPABASE_URL : undefined);
 const SUPABASE_KEY: string | undefined =
