@@ -162,7 +162,11 @@ function useAnalytics() {
       // A report opens at /reports/<id>.pdf, or rarely /reports/<id> (src/lib/report-links.ts).
       if (/\.pdf($|\?)/i.test(href) || href.startsWith("/reports/")) {
         const file = decodeURIComponent(href.split("?")[0].split("/").pop() ?? href);
-        track({ kind: "report_download", path, target: /\.pdf$/i.test(file) ? file : `${file}.pdf` });
+        track({
+          kind: "report_download",
+          path,
+          target: /\.pdf$/i.test(file) ? file : `${file}.pdf`,
+        });
       }
     };
     document.addEventListener("click", onClick);

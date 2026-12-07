@@ -45,7 +45,11 @@ async function serve(request: Request, name: string, withBody: boolean) {
       const v = request.headers.get(h);
       if (v) headers.set(h, v);
     }
-    upstream = await fetch(file, { method: withBody ? "GET" : "HEAD", headers, signal: stop.signal });
+    upstream = await fetch(file, {
+      method: withBody ? "GET" : "HEAD",
+      headers,
+      signal: stop.signal,
+    });
   } catch (error) {
     console.error(`Report ${id}: the storage did not answer`, error);
     return new Response("The report could not be loaded. Please try again in a moment.", {
