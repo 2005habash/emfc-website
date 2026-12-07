@@ -13,6 +13,7 @@ import { track } from "@/lib/analytics";
 import { loadReports } from "@/lib/content";
 import { departments, getDepartment } from "@/lib/departments";
 import { IMAGES, safeUrl } from "@/lib/site";
+import { reportHref } from "@/lib/report-links";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/resources")({
@@ -351,7 +352,7 @@ function ReportCard({ report: r }: { report: Report }) {
       <span className="text-[14px]/[1.5] text-mute">{meta}</span>
       <span className="mt-auto flex flex-wrap gap-2.5 pt-2">
         {r.file && (
-          <a href={safeUrl(r.file)} target="_blank" rel="noreferrer" className="btn btn-sm btn-ink">
+          <a href={reportHref(r)} target="_blank" rel="noreferrer" className="btn btn-sm btn-ink">
             <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
             Read PDF
           </a>

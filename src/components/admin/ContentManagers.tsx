@@ -28,6 +28,8 @@ const slugify = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/&/g, " and ")
+    // "Meta's" becomes "metas", not "meta-s": ids become addresses (emfc.es/reports/<id>.pdf).
+    .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 60);

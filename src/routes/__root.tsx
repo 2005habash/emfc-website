@@ -159,9 +159,14 @@ function useAnalytics() {
       const member = a.getAttribute("data-linkedin-of");
       if (member) return track({ kind: "linkedin_click", path, target: member });
       const href = a.getAttribute("href") ?? "";
-      if (/\.pdf($|\?)/i.test(href)) {
+      // A report opens at /reports/<id>.pdf, or rarely /reports/<id> (src/lib/report-links.ts).
+      if (/\.pdf($|\?)/i.test(href) || href.startsWith("/reports/")) {
         const file = decodeURIComponent(href.split("?")[0].split("/").pop() ?? href);
-        track({ kind: "report_download", path, target: file });
+        track({
+          kind: "report_download",
+          path,
+          target: /\.pdf$/i.test(file) ? file : `${file}.pdf`,
+        });
       }
     };
     document.addEventListener("click", onClick);
